@@ -1,0 +1,38 @@
+﻿@model List<TLWeb_Buoi6.Models.SanPham>
+@{
+    ViewBag.Title = "Tìm kiếm sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 style="color:#007bff;">TÌM KIẾM SẢN PHẨM</h2>
+
+<form method="post" action="/Home/TimKiem" style="margin-bottom:20px;">
+    <label>Tên sản phẩm:</label>
+    <input type="text" name="keyword" style="width:200px; padding:5px;" placeholder="Nhập tên sản phẩm..." />
+
+    <label>Giá nhỏ hơn:</label>
+    <input type="number" name="gia" style="width:120px; padding:5px;" placeholder="VNĐ" />
+
+    <button type="submit" style="padding:5px 10px; background:#007bff; color:#fff; border:none; border-radius:5px;">
+        Tìm kiếm
+    </button>
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+        @foreach (var sp in Model)
+        {
+            <div style="border:1px solid #ccc; width:200px; text-align:center; padding:10px; border-radius:8px;">
+                <img src="~/Content/Images/@sp.HINH" width="180" height="180" style="border-radius:8px;" />
+                <p><b>@sp.TENSP</b></p>
+                <p style="color:red;">@sp.GIA.ToString("N0") đ</p>
+                <p>@sp.GHICHU</p>
+            </div>
+        }
+    </div>
+}
+else if (Model != null)
+{
+    <p>Không tìm thấy sản phẩm phù hợp.</p>
+}

@@ -1,0 +1,32 @@
+﻿
+
+@model List<TLWeb_Buoi6.Models.HoaDon>
+@{
+    ViewBag.Title = "Lịch sử giao dịch";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 style="color:#007bff;">LỊCH SỬ GIAO DỊCH</h2>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>Chưa có hóa đơn nào trong hệ thống.</p>
+}
+else
+{
+    <table class="table table-bordered" style="width:100%; border-collapse:collapse;">
+        <tr style="background:#007bff; color:white;">
+            <th>Mã hóa đơn</th>
+            <th>Ngày tạo</th>
+            <th>Mã khách hàng</th>
+        </tr>
+        @foreach (var hd in Model)
+        {
+            <tr>
+                <td>@hd.MAHOADON</td>
+                <td>@hd.NGAYTAO.ToString("dd/MM/yyyy")</td>
+                <td>@hd.MAKHACHHANG</td>
+            </tr>
+        }
+    </table>
+}

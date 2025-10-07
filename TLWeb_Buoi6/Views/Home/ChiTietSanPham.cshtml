@@ -1,0 +1,58 @@
+﻿@model TLWeb_Buoi6.Models.SanPham
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .product-detail {
+        display: flex;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 20px;
+        width: 700px;
+        margin: 30px auto;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+        .product-detail img {
+            width: 220px;
+            height: 300px;
+            margin-right: 30px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+
+    .product-info h2 {
+        color: #007bff;
+        margin-top: 0;
+    }
+
+    .product-info p {
+        margin: 8px 0;
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 15px;
+        text-decoration: none;
+        color: #007bff;
+    }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+</style>
+
+<div class="product-detail">
+    <img src="~/Content/Images/@Model.HINH" alt="@Model.TENSP" />
+    <div class="product-info">
+        <h2>@Model.TENSP</h2>
+        <p><b>Mã sản phẩm:</b> @Model.MASANPHAM</p>
+        <p><b>Giá:</b> @Model.GIA.ToString("N0") VND</p>
+        <p><b>Ghi chú:</b> @Model.GHICHU</p>
+        <a href="@Url.Action("HienThiDanhSachSanPham", "Home", new { MALOAI = Model.MALOAI })" class="back-link">← Quay lại danh sách</a>
+    </div>
+</div>

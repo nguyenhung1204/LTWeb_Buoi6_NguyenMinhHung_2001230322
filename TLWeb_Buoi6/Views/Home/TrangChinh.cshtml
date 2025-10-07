@@ -1,0 +1,111 @@
+﻿@model List<TLWeb_Buoi6.Models.Loai>
+@{
+    ViewBag.Title = "Trang Chính - Nhà Sách Trực Tuyến";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f8f8;
+    }
+
+    .container-main {
+        display: flex;
+        padding: 20px 50px;
+    }
+
+    .menu-left {
+        width: 220px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 10px;
+        height: fit-content;
+    }
+
+        .menu-left h3 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .menu-left ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-left li {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+            .menu-left li a {
+                text-decoration: none;
+                color: #000;
+                display: block;
+            }
+
+                .menu-left li a:hover {
+                    color: #007bff;
+                    font-weight: bold;
+                }
+
+    .main-content {
+        flex-grow: 1;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        margin-left: 30px;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+        .main-content h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+
+    .btn-nav {
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        margin: 10px 10px 0 0;
+        transition: background-color 0.2s;
+    }
+
+        .btn-nav:hover {
+            background-color: #0056b3;
+        }
+
+    footer {
+        display: none;
+    }
+</style>
+
+<div class="container-main">
+
+    <div class="menu-left">
+        <h3>Thể loại sách</h3>
+        <ul>
+            @foreach (var loai in Model)
+            {
+                <li>
+                    <a href="@Url.Action("HienThiDanhSachSanPham", "Home", new { MALOAI = loai.MALOAI })">
+                        @loai.TENLOAI
+                    </a>
+                </li>
+            }
+
+
+        </ul>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="@Url.Action("TimKiem", "Home")" class="btn-nav">🔍 Tìm kiếm sản phẩm</a>
+        <a href="@Url.Action("LichSuGiaoDich", "Home")" class="btn-nav">📜 Lịch sử giao dịch</a>
+    </div>
+
+
+</div>

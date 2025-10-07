@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TLWeb_Buoi6", "TLWeb_Buoi6.csproj", "{DEBBCC92-FCE7-4D2B-BF99-46E95A43218C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DEBBCC92-FCE7-4D2B-BF99-46E95A43218C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEBBCC92-FCE7-4D2B-BF99-46E95A43218C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEBBCC92-FCE7-4D2B-BF99-46E95A43218C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEBBCC92-FCE7-4D2B-BF99-46E95A43218C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1FEE1E1C-00CD-47D3-B33A-1D2B31114C72}
+	EndGlobalSection
+EndGlobal
